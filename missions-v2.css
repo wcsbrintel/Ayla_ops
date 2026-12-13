@@ -1,0 +1,348 @@
+/* AYLA 2.0: per-mission archive, saved progress, and return navigation */
+.mission-select-screen{z-index:29;overflow:auto;background:radial-gradient(ellipse at 85% 0%,#183828 0%,#071611 46%,#030e0b 100%);color:#e8f3e8}
+.mission-select-top{display:flex;align-items:center;gap:24px;justify-content:space-between;padding:18px clamp(20px,4vw,56px);height:85px;border-bottom:1px solid #92c87944;background:#06110fe8}
+.mission-select-top #missionSelectBadge{color:#97b5a3;font:700 11px 'Space Grotesk';letter-spacing:.15em}
+.mission-select-main{max-width:1250px;margin:0 auto;padding:clamp(25px,4vw,56px) 22px 60px}
+.mission-select-main h1{font:700 clamp(30px,4vw,52px)/1.1 'Space Grotesk';letter-spacing:-.035em;margin:10px 0}
+#missionSelectIntro{color:#aec5b4;font-size:15px;max-width:730px;line-height:1.6}
+.mission-select-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:36px}
+.mission-choice{position:relative;min-width:0;overflow:hidden;border:1px solid rgba(170,228,154,.3);background:#10201b;box-shadow:0 15px 45px #0005;display:flex;flex-direction:column}
+.mission-choice-number{position:absolute;top:15px;left:18px;font:700 11px 'Space Grotesk';color:#e5f8da;background:#061612c9;border:1px solid #b7e89e55;padding:8px 10px;z-index:1;letter-spacing:.13em}
+.mission-choice-art{height:clamp(160px,22vh,240px);background-size:cover;background-position:center;filter:saturate(.9);border-bottom:1px solid #abcfae33}
+.mission-choice-art-one{background-image:linear-gradient(0deg,#10211be0,transparent 80%),url("data:image/webp;base64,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")}
+.mission-choice-art-two{background-image:linear-gradient(0deg,#10211bf0,transparent 85%),url('assets/posters/ara-macao.webp');background-position:center 50%}
+.mission-choice-content{padding:22px 24px 26px;flex:1;display:flex;flex-direction:column}
+.mission-choice-state{font:700 11px 'Space Grotesk';letter-spacing:.14em;color:#b5ed8e}
+.mission-choice h2{font:700 clamp(22px,2.3vw,32px)/1.2 'Space Grotesk';margin:13px 0}
+.mission-choice p{color:#b3c9bb;font:400 14px/1.65 'DM Sans';margin:0 0 26px;flex:1}
+.mission-choice-buttons{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.mission-choice-buttons .primary-button,.mission-choice-buttons .ghost-button{font-size:12px;justify-content:center;min-width:130px}
+.mission-choice.is-locked{filter:saturate(.38);opacity:.7}
+.mission-choice.is-locked .primary-button{background:#6c8e72;color:#d0dacf;cursor:not-allowed}
+.mission-choice.is-complete{border-color:#aceb8d88}
+.mission-progress-tools{margin:33px 0 0;display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding-top:21px;border-top:1px solid #87b28a33}
+.mission-progress-tools span{font:500 12px 'DM Sans';color:#9ab1a0;flex:1;min-width:220px}
+.mission-progress-tools button{font-size:11px}
+.mission-final-buttons{margin-top:24px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.mission-final-buttons .primary-button,.mission-final-buttons .ghost-button{min-width:170px;justify-content:center;padding:14px 18px}
+#missionMenuButton{border-color:#b1e08d77;color:#e5f4dc}
+#mapScreen .map-svg-wrap.mission-two-map svg{opacity:0;visibility:hidden}
+#mapScreen .map-svg-wrap.mission-two-map{position:relative;min-height:300px;background:radial-gradient(ellipse at 40% 55%,#204c42,#081c20 70%);border:1px solid #9bdd8c44}
+#mapScreen .map-svg-wrap.mission-two-map:before{content:'⌖';position:absolute;left:45%;top:27%;font-size:75px;color:#bbef89;text-shadow:0 0 30px #78d66a77}
+#mapScreen .map-svg-wrap.mission-two-map:after{content:attr(data-case-label);white-space:normal;position:absolute;left:8%;right:8%;bottom:15%;font:700 clamp(13px,1.7vw,20px)/1.5 'Space Grotesk';color:#e6f5e2;letter-spacing:.06em;text-align:center}
+@media(max-width:780px){.mission-select-grid{grid-template-columns:1fr}.mission-select-top #missionSelectBadge{display:none}.mission-select-main{padding:30px 17px}.mission-choice-art{height:160px}}
+@media(max-width:650px){.mission-select-top{height:70px;padding:13px 16px}.mission-choice-content{padding:18px}.mission-final-buttons{flex-direction:column}.mission-final-buttons button{width:100%}}
+
+/* AYLA 3.0 — international online trafficking mission */
+.mission-choice-art-three{background-image:linear-gradient(0deg,#10211bed,transparent 92%),url('assets/mission3-social-1.webp');background-size:cover;background-position:center 35%}
+.mission-select-grid:has(#missionCard3){grid-template-columns:repeat(3,minmax(0,1fr))}
+.mission-select-grid:has(#missionCard3) .mission-choice-art{height:clamp(145px,18vh,225px)}
+.mission-select-grid:has(#missionCard3) .mission-choice-content{padding:19px 20px 22px}
+.mission-select-grid:has(#missionCard3) .mission-choice h2{font-size:clamp(19px,1.8vw,29px)}
+.ayla-social-evidence{max-width:440px;margin:14px 0 24px;border:1px solid #8abc9870;border-radius:13px;overflow:hidden;background:#0a1716;box-shadow:0 8px 30px rgba(0,0,0,.25)}
+.ayla-post-header{display:flex;align-items:center;gap:10px;padding:12px 14px;color:#e8f5ec}
+.ayla-post-avatar{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:#204c37;border:1px solid #84cb92;color:#bcf4ae}
+.ayla-post-header strong,.ayla-post-header small{display:block}
+.ayla-post-header strong{font-size:12px}
+.ayla-post-header small{font-size:9px;color:#8fae9b;margin-top:3px;letter-spacing:.08em}
+.ayla-post-menu{margin-left:auto;letter-spacing:.1em;color:#c9e6cf}
+.ayla-social-evidence img{display:block;width:100%;height:auto;max-height:360px;object-fit:cover;object-position:center center;background:#16372c}
+.ayla-social-evidence figcaption{margin:0;padding:12px 14px;color:#bdd9c9;font-size:11px;line-height:1.5}
+.ayla-social-evidence figcaption strong{color:#b6ee90}
+.ayla-message-evidence{border:1px solid #85bba15a;background:linear-gradient(125deg,#0c231d,#091817);padding:14px 15px;margin:14px 0 23px;border-radius:13px;max-width:590px}
+.ayla-message-heading{font:700 10px 'Space Grotesk',monospace;color:#b7ef98;letter-spacing:.09em;margin:0 0 12px;border-bottom:1px solid #9ad9ab45;padding-bottom:9px}
+.ayla-msg{width:fit-content;max-width:89%;padding:10px 12px;margin:10px 0;border-radius:12px;background:#173f34;border:1px solid #6b99815c}
+.ayla-msg.from-contact{margin-left:auto;background:#23392c;border-color:#b5c78b69}
+.ayla-msg small{font:600 9px monospace;color:#b4d1bd}
+.ayla-msg p{font-size:12px;line-height:1.48;margin:6px 0 0;color:#f2f9f2}
+.ayla-message-evidence footer{border-top:1px solid #8abd9a36;font-size:10px;color:#a8c6b4;padding-top:10px;margin-top:13px}
+.ayla-link-brief{border:1px solid #a4de9a66;border-left:4px solid #b5ed81;padding:13px 16px;background:#10251c;margin:16px 0;border-radius:4px}
+.ayla-link-brief strong{color:#bdf19d;font-size:12px}
+.ayla-link-brief p{margin:8px 0 0;font-size:12px;line-height:1.5;color:#c5d6c8}
+#mapScreen .map-svg-wrap.mission-three-map svg{opacity:0;visibility:hidden}
+#mapScreen .map-svg-wrap.mission-three-map{position:relative;min-height:300px;background:radial-gradient(ellipse at 30% 40%,#1d503d,#081922 76%);border:1px solid #79c19c58}
+#mapScreen .map-svg-wrap.mission-three-map:before{content:'◉   · · ·   ✈';position:absolute;top:25%;left:0;right:0;text-align:center;letter-spacing:.22em;color:#b9f096;font:700 clamp(30px,5vw,62px) 'Space Grotesk';opacity:.85}
+#mapScreen .map-svg-wrap.mission-three-map:after{content:attr(data-case-label);white-space:normal;position:absolute;left:8%;right:8%;bottom:14%;font:700 clamp(12px,1.6vw,19px)/1.5 'Space Grotesk';color:#e6f5e2;text-align:center;letter-spacing:.04em}
+@media(max-width:1040px){.mission-select-grid:has(#missionCard3){grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.mission-select-grid:has(#missionCard3){grid-template-columns:1fr}.ayla-social-evidence{max-width:100%}.ayla-social-evidence img{max-height:280px}.ayla-msg{max-width:96%}}
+
+/* AYLA 4.0 — urgent shark-fin shipyard investigation */
+.mission-select-grid:has(#missionCard4){grid-template-columns:repeat(2,minmax(0,1fr))}
+.mission-choice-art-four{background-image:linear-gradient(0deg,#0d2419e8,transparent 90%),url('assets/mission4-shipyard-photo.webp?v=4.1.0');background-position:center 48%;filter:saturate(.9)}
+.ayla-shark-brief,.ayla-container-history,.ayla-hk-brief,.ayla-urgent-brief{background:linear-gradient(140deg,#0e2827,#081a1a);border:1px solid #7ea99466;border-radius:12px;padding:18px;margin:12px 0 24px;max-width:640px;color:#ecf6eb}
+.ayla-shark-brief-kicker,.ayla-container-history header,.ayla-hk-brief>strong{font:700 11px 'Space Grotesk';letter-spacing:.1em;color:#b3e5a0}
+.ayla-shark-facility{display:flex;align-items:center;gap:18px;margin-top:12px}
+.ayla-shark-warehouse{display:flex;align-items:center;justify-content:center;flex-direction:column;background:#1a3d37;border:1px solid #668d7c;width:140px;height:116px;flex-shrink:0}
+.ayla-shark-warehouse span{font:400 68px/1 monospace;color:#a1d4aa}.ayla-shark-warehouse small{color:#b5eac0;font-size:10px}
+.ayla-shark-facility h3{font:700 19px 'Space Grotesk';margin:0 0 7px}.ayla-shark-facility p{font-size:13px;line-height:1.5}
+.ayla-container-history header{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #8fbb9977;padding-bottom:14px}
+.ayla-container-history header span{color:#f1d6a0}
+.ayla-container-voyages{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:18px 0}
+.ayla-container-voyages>div{background:#153c31;border:1px solid #6fa38573;border-radius:8px;padding:11px;display:flex;flex-direction:column;gap:4px}
+.ayla-container-voyages span{font:700 10px 'Space Grotesk';color:#b6d5ba}.ayla-container-voyages strong{font:700 23px 'Space Grotesk';color:#f2f9e9}.ayla-container-voyages em{font:700 10px 'Space Grotesk';color:#9ae187;letter-spacing:.09em}
+.ayla-container-history aside{border-left:3px solid #d6b974;background:#282c24;padding:13px}
+.ayla-container-history aside strong{font-size:12px;color:#f5d99f}.ayla-container-history aside p{font-size:12px;line-height:1.6;margin:8px 0 0;color:#e0e7d3}
+.ayla-hk-brief>strong{display:block}.ayla-hk-location{display:flex;justify-content:center;align-items:center;gap:14px;margin:19px 0;padding:20px 10px;border:1px dashed #96ba9578}
+.ayla-hk-location span{font:700 clamp(18px,2vw,25px) 'Space Grotesk'}.ayla-hk-location i{font-size:25px;color:#c7e599}.ayla-hk-brief p{font-size:13px;line-height:1.6;color:#dfebdf}
+.ayla-urgent-brief{border-color:#e8bc6c88;background:linear-gradient(125deg,#302b20,#162522)}
+.ayla-urgent-header{display:flex;align-items:center;gap:9px;font:800 11px 'Space Grotesk';color:#ffdf95;letter-spacing:.13em}
+.ayla-urgent-dot{display:inline-block;border-radius:50%;width:10px;height:10px;background:#e9bb62;box-shadow:0 0 14px #e9bb6299}
+.ayla-urgent-brief h3{font:800 20px 'Space Grotesk';color:#fff2cf;margin:12px 0}.ayla-urgent-brief p{font:500 13px/1.6 'DM Sans';color:#e8ebdf}.ayla-urgent-brief small{font:500 11px/1.5 'DM Sans';color:#d7bd89}
+#mapScreen .map-svg-wrap.mission-four-map svg{opacity:0;visibility:hidden}
+#mapScreen .map-svg-wrap.mission-four-map{position:relative;min-height:300px;background:radial-gradient(ellipse at 20% 50%,#254742,#0a2429 70%);border:1px solid #8cd2ae66}
+#mapScreen .map-svg-wrap.mission-four-map:before{content:'SC  ┄ ┄ ┄  ⑥  ┄ ┄ ┄  ASIA / HK';position:absolute;top:29%;left:0;right:0;text-align:center;color:#b1e8a1;font:700 clamp(16px,2.5vw,31px)/1.5 'Space Grotesk'}
+#mapScreen .map-svg-wrap.mission-four-map:after{content:attr(data-case-label);position:absolute;left:8%;right:8%;bottom:14%;text-align:center;color:#e6f5e2;font:700 clamp(12px,1.5vw,19px)/1.5 'Space Grotesk'}
+@media(max-width:700px){.mission-select-grid:has(#missionCard4){grid-template-columns:1fr}.ayla-shark-facility{flex-direction:column;align-items:stretch}.ayla-shark-warehouse{width:100%}.ayla-container-voyages{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* AYLA 4.1 — photograph in shark-fin dossier */
+.ayla-shark-photo{margin:0 0 17px;border:1px solid #a8bb9f77;border-radius:8px;overflow:hidden;background:#102e2d}
+.ayla-shark-photo img{display:block;width:100%;max-height:340px;object-fit:cover;object-position:center 48%}
+.ayla-shark-photo figcaption{padding:8px 12px;color:#bad9c1;font:700 10px 'Space Grotesk';letter-spacing:.08em}
+
+
+/* AYLA 4.2 — post-mission case development and persistent level promotion */
+.ayla-rank{font:700 10px/1.2 'Space Grotesk',sans-serif;letter-spacing:.07em;border:1px solid #9acf76aa;border-radius:4px;padding:7px 9px;color:#c9f1b0;background:#143027}
+.aftermath-screen{z-index:31;overflow:auto;background:radial-gradient(ellipse at 80% 5%,#164235,#091b1d 52%,#07110f);color:#eaf6ec}
+.aftermath-top{height:70px;display:flex;justify-content:space-between;gap:12px;align-items:center;padding:14px clamp(20px,4vw,64px);border-bottom:1px solid #89d6a060;background:#071615e8}
+.aftermath-identity{font:700 12px 'Space Grotesk';color:#abd799;letter-spacing:.15em}
+.aftermath-container{width:min(900px,92vw);margin:clamp(22px,5vh,56px) auto 80px}
+.aftermath-kicker{color:#9ee27b;letter-spacing:.14em;font:800 12px 'Space Grotesk'}
+.aftermath-container h1{font:800 clamp(30px,4vw,54px)/1.12 'Space Grotesk';margin:15px 0 24px;color:#fff}
+.aftermath-container>p{font:500 clamp(14px,1.35vw,18px)/1.6 'DM Sans';color:#e7f0e6;max-width:850px}
+.aftermath-route{display:flex;align-items:center;justify-content:space-between;gap:18px;margin:27px 0;border:1px solid #9bd9a56a;border-radius:12px;background:#0b302b;padding:20px}
+.aftermath-route>div{display:flex;flex-direction:column;gap:8px}
+.aftermath-route strong{font:800 clamp(14px,1.8vw,22px) 'Space Grotesk';color:#dff6db}
+.aftermath-route small{font:500 12px 'DM Sans';color:#a7c8b4}
+.aftermath-route>span{color:#b9e394;font-size:38px}
+.aftermath-facts{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin:0 0 25px}
+.aftermath-facts>div{border-left:4px solid #9ddc73;background:#152b26;padding:17px 20px;display:flex;flex-direction:column;gap:5px}
+.aftermath-facts strong{font:800 clamp(16px,2vw,25px) 'Space Grotesk';color:#ebf7e5}
+.aftermath-facts small{font:700 11px 'Space Grotesk';letter-spacing:.1em;color:#aad7af}
+.aftermath-caution{margin:27px 0;background:#2b281e;border-left:4px solid #dbb26e;padding:18px 21px;border-radius:5px}
+.aftermath-caution strong{color:#ffdb9a;font:800 12px 'Space Grotesk';letter-spacing:.1em}
+.aftermath-caution p{color:#ebe5d5;font:500 13px/1.6 'DM Sans';margin:9px 0 0}
+.aftermath-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.aftermath-actions button{padding:13px 19px}
+.aftermath-archive{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin-top:24px;border:1px solid #91ca97a6;border-left:4px solid #a4e180;border-radius:10px;padding:18px 20px;background:#112e27}
+.aftermath-archive.hidden{display:none!important}
+.aftermath-archive-code{font:700 11px 'Space Grotesk';color:#bbe3b1;white-space:nowrap}
+.aftermath-archive>div{flex:1;min-width:210px}
+.aftermath-archive strong{color:#f0f9ed;font:700 16px 'Space Grotesk'}
+.aftermath-archive p{margin:5px 0 0;color:#b5d4c0;font:500 12px/1.5 'DM Sans'}
+#aftermathArchiveStatus{font:800 10px 'Space Grotesk';color:#e4d29a;letter-spacing:.07em}
+#aftermathArchiveButton{padding:12px 15px;font-size:12px}
+.promotion-screen{z-index:32;overflow:auto;display:grid;place-items:center;background:radial-gradient(ellipse at center,#244e3d 0%,#061a15 65%,#030c0b)}
+.promotion-card{text-align:center;max-width:680px;padding:50px 32px;color:#f1f9ec}
+.promotion-icon{width:115px;height:115px;margin:0 auto 23px;display:grid;place-items:center;border:3px solid #c4f198;border-radius:50%;box-shadow:0 0 80px #9eda7366;font-size:67px;color:#bcf58d}
+.promotion-card h1{font:800 clamp(32px,5vw,64px)/1.1 'Space Grotesk';margin:12px 0}
+.promotion-card h2{font:700 clamp(18px,2.4vw,29px) 'Space Grotesk';color:#bdf198;margin:8px 0 24px;letter-spacing:.06em}
+.promotion-card p{font:500 clamp(14px,1.4vw,18px)/1.6 'DM Sans';color:#c4d8c9}
+.promotion-actions{margin-top:28px;display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.promotion-actions button{padding:14px 20px}
+.mission-final-buttons #aftermathFinalButton{border:1px solid #aee889}
+@media(max-width:680px){.aftermath-top{height:auto;min-height:62px;padding:14px}.aftermath-route{flex-direction:column;align-items:flex-start}.aftermath-route>span{transform:rotate(90deg);font-size:28px}.aftermath-facts{grid-template-columns:1fr}.aftermath-actions button,.promotion-actions button{width:100%}.aftermath-archive{flex-direction:column;align-items:stretch}.aftermath-archive>div{min-width:0}}
+
+/* AYLA 4.3 — permanent promotion pathway in mission archive */
+.mission-select-main>.level-up-card{
+  display:flex!important;
+  flex-wrap:nowrap;
+  align-items:center;
+  gap:22px;
+  margin:28px 0 26px;
+  padding:22px 24px;
+  background:linear-gradient(110deg,#173528,#0c2521 76%);
+  border:1px solid #9ed28a80;
+  border-left:5px solid #a7e77f;
+  border-radius:13px;
+  box-shadow:0 12px 28px #0003;
+}
+.level-up-card.is-locked{opacity:1}
+.level-up-card.is-ready{border-color:#b7ee8f;box-shadow:0 0 26px #9dec7140}
+.level-up-card.is-promoted{border-color:#d8bf74;box-shadow:0 0 35px #d5b97026}
+.level-up-seal{flex:0 0 68px;height:68px;display:grid;place-items:center;border:2px solid #acdf89;border-radius:50%;font-size:41px;color:#c7f3a2;background:#294b35}
+.level-up-card.is-promoted .level-up-seal{border-color:#e9d389;color:#f4db9a;background:#453a2a}
+.level-up-main{min-width:0;flex:1}
+.level-up-heading{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.level-up-heading #aylaMissionLevel{font:700 11px 'Space Grotesk';color:#d3eecc;letter-spacing:.05em}
+.level-up-card h2{margin:7px 0!important;color:#f6fff2;font:800 clamp(22px,2.5vw,34px)/1.12 'Space Grotesk'}
+.level-up-card p{font:500 13px/1.5 'DM Sans';color:#b7d8c2;margin:0 0 14px}
+.level-up-meter{height:7px;overflow:hidden;background:#315549;border-radius:9px}
+.level-up-meter span{display:block;width:0;height:100%;border-radius:9px;background:linear-gradient(90deg,#66c273,#bde986);transition:width .3s ease}
+.level-up-card.is-promoted .level-up-meter span{background:linear-gradient(90deg,#d1b36b,#f6e1a2)}
+.level-up-bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-top:9px;color:#a9cdb1;font:700 10px 'Space Grotesk';letter-spacing:.06em}
+.level-up-bottom #aftermathArchiveStatus{color:#ccec9c}
+.level-up-card .primary-button{flex:0 0 auto;min-width:190px;padding:13px 18px;justify-content:center}
+.level-up-card .primary-button:disabled{opacity:.6;filter:grayscale(.5);cursor:not-allowed}
+@media(max-width:850px){.mission-select-main>.level-up-card{flex-wrap:wrap;gap:14px}.level-up-card .primary-button{width:100%}}
+@media(max-width:520px){.mission-select-main>.level-up-card{padding:16px;align-items:flex-start}.level-up-seal{flex-basis:44px;height:44px;font-size:25px}.level-up-main{flex:1 1 calc(100% - 65px)}.level-up-heading{display:block}.level-up-heading #aylaMissionLevel{display:block;margin-top:7px}.level-up-card h2{font-size:22px}}
+
+
+/* AYLA v5.0 — SOCMINT workbench, visual clues and fictional in-game grid */
+.mission-choice-art-five{background-image:linear-gradient(0deg,#0a1f17eb,transparent 83%),url('assets/mission5-social-1.webp');background-position:center 48%;background-size:cover}
+.mission-select-grid:has(#missionCard5){grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.mission-select-grid:has(#missionCard5) .mission-choice-art{height:clamp(150px,18vh,230px)}
+.mission-select-grid:has(#missionCard5) .mission-choice h2{font-size:clamp(20px,2vw,28px)}
+.m5-image{background:#0c211b;border:1px solid #8ec2a37a;border-radius:10px;overflow:hidden;margin:15px 0 22px;max-width:640px;box-shadow:0 12px 30px #0004}
+.m5-image-header{font:800 10px 'Space Grotesk';padding:11px 14px;letter-spacing:.12em;color:#b2dfab;background:#102b24}
+.m5-image img{display:block;width:100%;height:auto;max-height:350px;object-fit:cover}
+.m5-image figcaption{padding:11px 14px;color:#c0d6c9;font:700 11px 'Space Grotesk'}
+.m5-toolbox{margin:15px 0 23px;padding:15px 17px;border:1px solid #93c6aa67;border-radius:10px;background:#102b26;max-width:680px;color:#d6e9dc}
+.m5-toolbox>strong{font:800 12px 'Space Grotesk';letter-spacing:.09em;color:#b9edab}
+.m5-toolbox p,.m5-toolbox small{font:500 12px/1.55 'DM Sans';color:#b8d1c3;display:block;margin:8px 0}
+.m5-tools{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.m5-tools a{color:#071b0d;text-decoration:none;background:#b3e58b;font:800 12px 'Space Grotesk';border-radius:5px;padding:11px 13px;display:inline-flex;align-items:center}
+.m5-tools a:hover,.m5-tools a:focus-visible{background:#d1f6ad;outline:2px solid #e4f8d3;outline-offset:2px}
+.m5-comparison{max-width:750px;margin:8px 0 20px;color:#e3f2e3}
+.m5-comparison h3,.m5-geo-workbench h3,.m5-register h3{font:800 23px 'Space Grotesk';color:#e9f7e6;margin:10px 0 17px}
+.m5-photo-pair,.m5-map-photos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.m5-photo-pair .m5-image,.m5-map-photos .m5-image{min-width:0;max-width:100%;margin:0}
+.m5-photo-pair .m5-image img,.m5-map-photos .m5-image img{height:185px;object-fit:cover}
+.m5-comparison h4{font:700 14px 'Space Grotesk';margin:20px 0 11px;color:#cbe5c1}
+.m5-feature-grid,.m5-map-features{display:flex;flex-wrap:wrap;gap:9px;margin:12px 0 20px}
+.m5-feature-grid span,.m5-map-features span{background:#234939;border:1px solid #a1d38e80;color:#d0efc6;border-radius:5px;padding:9px 11px;font:700 12px 'Space Grotesk'}
+.m5-register{background:#122c25;border:1px solid #93c7a378;border-radius:10px;padding:17px;max-width:650px;margin:15px 0;color:#d8eadd}
+.m5-register>div{display:grid;grid-template-columns:1fr auto auto;gap:12px;border-top:1px solid #b4d5aa42;padding:13px 0;align-items:center}
+.m5-register b,.m5-register strong{font:700 13px 'Space Grotesk'}
+.m5-register span{font-size:11px;color:#b3d6be}.m5-register p{font-size:12px;color:#b3c8b8}
+#mapScreen .map-svg-wrap.mission-five-map{display:none!important}
+#mapScreen .map-space:has(#m5-workspace){display:block;overflow-y:auto;max-height:min(72vh,820px);padding:10px}
+#m5-workspace{width:100%;max-width:940px;margin:auto}
+.m5-geo-workbench{color:#e1efe3;padding:14px 15px 22px;background:#0b2521;border:1px solid #77b99a73;border-radius:10px}
+.m5-geo-workbench>p{font:500 13px/1.6 'DM Sans';color:#b6d1bf;max-width:730px}
+.m5-geo-workbench .m5-toolbox{max-width:100%}
+.m5-geo-workbench .m5-image figcaption{font-size:10px}
+.m5-map-select{display:grid;grid-template-columns:1fr 1fr auto;gap:12px;align-items:end;margin:22px 0 12px}
+.m5-map-select label{font:700 11px 'Space Grotesk';letter-spacing:.04em;display:flex;flex-direction:column;gap:8px;color:#cbe4c8}
+.m5-map-select select{width:100%;min-height:44px;background:#122d28;color:#e8f7e5;border:1px solid #80bb9f;border-radius:6px;padding:10px 11px;font:600 13px 'DM Sans'}
+.m5-map-select button{min-height:44px;padding:10px 14px;justify-content:center;white-space:nowrap}
+#m5-result{min-height:22px;margin-top:11px;color:#efdf9b;font:700 13px/1.5 'DM Sans'}
+.m5-correct #m5-result{color:#aeeda4}
+@media(max-width:1080px){.mission-select-grid:has(#missionCard5){grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:720px){.mission-select-grid:has(#missionCard5){grid-template-columns:1fr}.m5-photo-pair,.m5-map-photos{grid-template-columns:1fr}.m5-map-select{grid-template-columns:1fr}.m5-register>div{grid-template-columns:1fr auto}.m5-register span{grid-column:1/-1}}
+
+/* AYLA 5.1 — Observatory mark and reversible navigation */
+#startScreen .observatory-corner-mark{
+  position:absolute;
+  z-index:8;
+  top:clamp(18px,3.2vh,38px);
+  left:clamp(17px,2.7vw,50px);
+  width:clamp(34px,4.3vw,67px);
+  height:clamp(37px,4.8vw,73px);
+  display:block;
+  object-fit:contain;
+  opacity:.95; /* 5% transparency, no plate or backdrop */
+  background:none!important;
+  border:0!important;
+  box-shadow:none!important;
+  pointer-events:none;
+}
+#startScreen .start-actions{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+#startScreen #replayIntroduction,#startScreen #resetFromStart{font-size:clamp(10px,.85vw,12px);padding:12px 13px}
+.mission-navigation-actions{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:9px}
+#homeFromCentral{white-space:nowrap;border-color:#9acf87a0}
+.reset-progress{border:1px solid #bd98767d!important;color:#e8cdb0!important;background:rgba(60,32,25,.35)!important}
+.reset-progress:hover,.reset-progress:focus-visible{border-color:#edc296!important;color:#ffe5cc!important;background:rgba(92,41,31,.5)!important}
+@media(max-width:970px){
+ #topbar #homeFromCentral{padding:9px 8px;font-size:10px}
+ #startScreen .observatory-corner-mark{width:42px;height:46px}
+}
+@media(max-width:600px){
+ #startScreen .observatory-corner-mark{top:13px;left:14px;width:35px;height:39px}
+ #startScreen .start-actions{gap:7px}
+ #startScreen .start-actions>button{flex:1 1 auto}
+ .mission-navigation-actions{gap:6px}
+ .mission-navigation-actions button{padding:9px!important;font-size:10px}
+}
+
+/* Investigation progression follows AY-004 in document order. */
+.mission-select-grid:has(#missionCard5){grid-template-columns:repeat(2,minmax(0,1fr))}
+.mission-select-grid #aftermathArchive{grid-column:1/-1;margin-top:0;min-width:0}
+@media(max-width:720px){.mission-select-grid:has(#missionCard5){grid-template-columns:1fr}}
+
+/* Level 2: dedicated Ayla portrait on the left of the progression panel. */
+#missionSelectScreen #aftermathArchive.level-up-card{
+  display:grid!important;
+  grid-template-columns:minmax(140px,23%) minmax(0,1fr) auto;
+  align-items:center;
+  gap:clamp(14px,2vw,28px);
+  min-width:0;
+  padding:0 clamp(16px,2vw,24px) 0 0;
+  min-height:205px;
+  overflow:hidden;
+}
+#missionSelectScreen #aftermathArchive .level-up-ayla-portrait{
+  position:relative;
+  display:flex;
+  align-items:flex-end;
+  justify-content:center;
+  box-sizing:border-box;
+  width:100%;
+  height:100%;
+  min-height:205px;
+  min-width:0;
+  padding:0;
+  margin:0;
+  border:0;
+  border-radius:0;
+  box-shadow:none;
+  background:radial-gradient(ellipse at 60% 45%,rgba(80,158,113,.29),rgba(9,41,39,.04) 72%);
+  overflow:hidden;
+}
+#missionSelectScreen #aftermathArchive .level-up-ayla-portrait img{
+  display:block;
+  width:auto;
+  height:100%;
+  min-height:205px;
+  max-width:125%;
+  object-fit:contain;
+  object-position:center bottom;
+  filter:drop-shadow(0 0 14px rgba(104,194,140,.25));
+}
+#missionSelectScreen #aftermathArchive .level-up-main{
+  width:100%;
+  min-width:0;
+  padding:18px 0;
+}
+#missionSelectScreen #aftermathArchive #aftermathArchiveButton{
+  justify-self:end;
+  white-space:normal;
+  min-width:0;
+  max-width:205px;
+}
+@media(max-width:940px){
+  #missionSelectScreen #aftermathArchive.level-up-card{
+    grid-template-columns:minmax(105px,25%) minmax(0,1fr);
+    padding-right:18px;
+  }
+  #missionSelectScreen #aftermathArchive #aftermathArchiveButton{
+    grid-column:2;
+    justify-self:start;
+    margin-bottom:15px;
+    max-width:100%;
+  }
+  #missionSelectScreen #aftermathArchive .level-up-ayla-portrait{
+    grid-row:1/3;
+  }
+}
+@media(max-width:540px){
+  #missionSelectScreen #aftermathArchive.level-up-card{
+    grid-template-columns:minmax(86px,32%) minmax(0,1fr);
+    min-height:190px;
+    gap:12px;
+    padding-right:12px;
+  }
+  #missionSelectScreen #aftermathArchive .level-up-ayla-portrait{
+    min-height:190px;
+  }
+  #missionSelectScreen #aftermathArchive .level-up-ayla-portrait img{
+    min-height:190px;
+  }
+  #missionSelectScreen #aftermathArchive .level-up-main{
+    padding:15px 0 3px;
+  }
+  #missionSelectScreen #aftermathArchive .level-up-card h2{font-size:clamp(18px,5vw,24px)}
+  #missionSelectScreen #aftermathArchive .level-up-heading{display:block}
+  #missionSelectScreen #aftermathArchive #aftermathArchiveButton{
+    margin-bottom:13px;
+  }
+}

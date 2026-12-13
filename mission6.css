@@ -1,0 +1,174 @@
+/* AYLA / MISSION 6: Madrid OSINT case. */
+.mission-choice-art-six{background:#0b2730 url("data:image/webp;base64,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") center/cover no-repeat;min-height:165px;border:1px solid rgba(117,212,160,.25)}
+.m6-evidence-art{margin:10px 0;border:1px solid #32675c;background:#071a1f;overflow:hidden;max-width:700px}
+.m6-evidence-art img{display:block;max-width:100%;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.m6-evidence-art figcaption{font-size:10px;letter-spacing:.15em;color:#a2d5bd;padding:7px 13px}
+.m6-sample{display:grid;gap:10px;padding:18px;background:linear-gradient(135deg,#092624,#102e34);border:1px solid #477d61;color:#e0eeda}
+.m6-sample>strong{font-size:24px;font-style:italic;font-weight:500}
+.m6-sample>span{font:11px monospace;color:#9dd5b2}
+.m6-vials{display:flex;gap:14px;align-items:end;padding:16px 6px}
+.m6-vials i{display:block;width:16px;height:61px;background:linear-gradient(90deg,#a27936,#f6d68b,#744520);border:2px solid #d9e4d3;border-top:10px solid #ccd6cb;border-radius:3px 3px 6px 6px;box-shadow:0 0 15px #d4a85722}
+.m6-passport{padding:20px;display:flex;flex-direction:column;gap:13px;max-width:420px;background:linear-gradient(145deg,#4d2433,#231c26);border:2px solid #9e7781;border-radius:7px;color:#f1dfb9;font-family:monospace}
+.m6-passport strong{font-size:25px}.m6-passport small{opacity:.7}
+.m6-story-workspace{display:grid;grid-template-columns:minmax(160px,260px) minmax(140px,1fr);gap:20px;align-items:center;margin:14px 0;padding:17px;border:1px solid #538d73;background:#061c20}
+.m6-story-shot{display:block;width:100%;aspect-ratio:13/15;object-fit:cover;border:2px solid #80c9a1;border-radius:9px}
+.m6-story-workspace p{line-height:1.7;font-size:13px;align-self:end}
+.m6-story-workspace button{grid-column:2;justify-self:start;padding:11px 15px;font-size:12px}
+.m6-story-workspace.is-captured{border-color:#b4e875}
+.m6-map-workspace{min-height:360px;display:flex;flex-direction:column;justify-content:center;gap:17px;padding:28px;max-width:1100px;margin:12px auto;background:radial-gradient(ellipse at center,#20433b,#071c23 75%);border:1px solid #477c69;color:#e2f5e7}
+.m6-map-workspace .m6-label{color:#b1d9c1;letter-spacing:.18em;font:700 11px monospace}
+.m6-map-workspace h3{font-size:clamp(18px,2vw,28px);margin:0;color:#d7f5d7}
+.m6-route{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:20px;border:1px dashed #7ec59e;background:#081c1b}
+.m6-route>div{display:flex;flex-direction:column;gap:5px}.m6-route b{font-size:26px;color:#aeeaa0}.m6-route strong{font-size:clamp(12px,1.5vw,19px)}.m6-route small{color:#aac6b5}
+.m6-flight{font-size:45px;color:#dddfa5;border-bottom:2px dashed #92dc9f;flex:1;text-align:center}
+.m6-flight-history{display:flex;align-items:center;gap:20px}.m6-flight-history b{font-size:34px;color:#e1c585}.m6-flight-history span{font:12px/1.6 monospace;letter-spacing:.08em}
+.m6-map-workspace p{font-size:12px;color:#c0d3c6;line-height:1.6}
+.m6-report-attachment{margin:16px 0;padding:11px;display:flex;gap:16px;align-items:center;border:1px solid #94bf79;background:#0a241d;color:#dbeadb}
+.m6-report-attachment img{width:90px;max-height:115px;object-fit:cover;border:1px solid #98d29c}
+.m6-report-attachment strong{font-size:13px;color:#c3efab}
+.m6-report-attachment p{font-size:12px;margin:7px 0}
+.m6-report-attachment small{font-size:10px;color:#9bb8aa;line-height:1.5}
+.pecman-screen{background:radial-gradient(ellipse at 50% 15%,#163b3f,#061315 75%)}
+.pecman-shell{border:6px solid #203535;border-radius:14px 14px 2px 2px;box-shadow:0 0 0 3px #83ca81,0 0 80px #39956222,0 30px 80px #000b}
+.pecman-shell::before{content:"AYLA / FLIPERAMA";display:block;text-align:center;padding:9px 4px;color:#d7f8c1;background:linear-gradient(90deg,#122f35,#315342,#122f35);font:700 13px monospace;letter-spacing:.24em;border-bottom:2px solid #87da91}
+.pecman-arcade-base{background:#0b2226;min-height:19px;border-top:2px solid #408666;text-align:center;padding:4px;font:700 10px monospace;letter-spacing:.18em;color:#aad6ab}
+.pecman-arcade-base span{color:#f8c66c}
+@media(max-width:720px){.m6-story-workspace{display:flex;flex-direction:column;align-items:stretch}.m6-story-workspace .m6-story-shot{max-width:260px;margin:auto}.m6-story-workspace button{align-self:center}.m6-route{flex-wrap:wrap}.m6-flight{min-width:70px;font-size:30px}.m6-route b{font-size:19px}}
+
+.m6-network{max-width:860px;margin:14px 0;padding:17px;border:1px solid #4d927b;background:radial-gradient(ellipse at top,#123e35,#091d25 75%);color:#d1ebd7}
+.m6-network-root{width:max-content;max-width:100%;margin:0 auto 14px;padding:11px 18px;text-align:center;background:#355747;border:2px solid #a5e9a2;font-weight:700;letter-spacing:.13em}
+.m6-network-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:12px;margin:0 0 12px}
+.m6-network-node{min-height:70px;display:flex;align-items:center;justify-content:center;text-align:center;padding:12px;border:1px dashed #71ad8f;font:700 11px/1.55 monospace;color:#c7f0d5;background:#0c2826}
+.m6-network small{color:#a1b6a5;font-size:11px;line-height:1.5}
+#mapScreen .map-space:has(#m6-workspace){position:relative}
+#m6-workspace{position:absolute;inset:0;z-index:4;overflow:auto;display:grid;place-items:center;background:#081b23;padding:12px}
+#m6-workspace .m6-map-workspace{width:100%;min-height:min(380px,100%);margin:auto}
+
+/* Physical arcade backdrop: the puzzle plays inside a dedicated fliperama. */
+.pecman-screen{background:linear-gradient(90deg,rgba(2,11,15,.66),rgba(2,11,15,.28),rgba(2,11,15,.66)),url('assets/pecman-arcade.svg') center/cover no-repeat,#06161e}
+.pecman-shell{backdrop-filter:blur(4px);background:linear-gradient(145deg,rgba(11,29,28,.95),rgba(5,17,21,.97))}
+
+/* Case-specific map: suppress the AY-001 baseline diagram and labels. */
+#mapScreen:has(#m6-workspace) .map-svg-wrap,#mapScreen:has(#m6-workspace) .map-legend,#mapScreen:has(#m6-workspace) #mapLegend{display:none!important}
+#mapScreen:has(#m6-workspace) .map-space{display:block;overflow-y:auto}
+#mapScreen:has(#m6-workspace) #m6-workspace{width:100%;position:relative;z-index:2}
+#mapScreen:has(#m6-workspace) .m6-map-workspace{max-width:100%;box-sizing:border-box}
+
+
+/* AY-006 photographic OSINT dossier — scoped exclusively to Mission 6. */
+#terminalScreen:has(.m6-story-workspace) .terminal-document,
+#terminalScreen:has(.m6-passport-dossier) .terminal-document,
+#terminalScreen:has(.m6-evidence-art) .terminal-document{min-width:0}
+.m6-evidence-art{margin:14px 0 18px;max-width:100%;width:100%;border:1px solid #477b71;border-radius:8px;background:#07191c;overflow:hidden}
+.m6-evidence-art img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.m6-evidence-art figcaption{display:block;padding:10px 13px;font-size:11px;line-height:1.45;letter-spacing:.025em;color:#c0e7d0;background:#0b302c}
+.m6-passport-dossier{width:100%;min-width:0;max-width:100%}
+.m6-passport-heading{display:flex;align-items:start;flex-direction:column;gap:6px;margin:14px 0 5px;padding:12px 14px;border-left:3px solid #b4ef94;background:#16332f;color:#e0f5e3}
+.m6-passport-heading strong{font-size:clamp(18px,2.3vw,25px)}
+.m6-passport-heading small{font-size:11px;color:#b8d5bc}
+.m6-passport-photo{margin-top:10px}
+.m6-passport-photo img{aspect-ratio:790/350;object-fit:contain;background:#0a1518}
+.m6-story-workspace{box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:18px;align-items:center;width:100%;max-width:100%;margin:14px 0 18px;padding:16px;border:1px solid #53977d;border-radius:8px;background:#061e20;overflow:hidden}
+.m6-story-figure{min-width:0;margin:0}
+.m6-story-shot{display:block;box-sizing:border-box;width:100%;height:auto;aspect-ratio:540/510;object-fit:cover;border:1px solid #b2e9ae;border-radius:6px}
+.m6-story-figure figcaption{color:#bde7cc;font-size:11px;line-height:1.5;margin-top:8px;overflow-wrap:anywhere}
+.m6-story-actions{display:flex;flex-direction:column;min-width:0;max-width:100%;gap:15px;align-items:stretch;justify-content:center}
+.m6-story-actions p{margin:0;font-size:12px;line-height:1.7;color:#c6e1d8;overflow-wrap:anywhere}
+.m6-story-actions #m6CaptureStory{box-sizing:border-box;display:flex;grid-column:auto;align-self:stretch;justify-content:center;align-items:center;white-space:normal;text-align:center;line-height:1.45;overflow-wrap:anywhere;max-width:100%;min-height:49px;padding:11px 13px;font-size:11px}
+.m6-story-workspace.is-captured{border-color:#b4e875}
+.m6-story-actions #m6CaptureStory:disabled{opacity:.75;cursor:default}
+.m6-network{box-sizing:border-box;width:100%;max-width:100%;margin:13px 0 19px;padding:14px;background:#092623;border:1px solid #4c8877;border-radius:6px}
+.m6-network-root{width:max-content;max-width:100%;margin:0 auto 13px;padding:10px 15px;box-sizing:border-box;background:#264e40;border:1px solid #bbeb9d;color:#e0f0dc;font-size:15px;text-transform:none;letter-spacing:.02em}
+.m6-network-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.m6-network-node{position:relative;display:flex;min-width:0;min-height:72px;align-items:end;justify-content:start;text-align:left;padding:10px;background:linear-gradient(0deg,rgba(5,20,19,.94),rgba(5,20,19,.08)),#14352f;border:1px solid #4b8374;border-radius:5px;overflow:hidden}
+.m6-network-node span{z-index:1;position:relative;overflow-wrap:anywhere;color:#e0f4e2;font:700 11px/1.4 'DM Sans',sans-serif;text-shadow:0 1px 4px #071b17}
+.m6-network-node-0,.m6-network-node-1{background-image:linear-gradient(0deg,rgba(5,20,19,.94),rgba(5,20,19,.16)),url('assets/mission6-passport-evidence-v2.svg?v=6.3.1');background-position:center 35%;background-size:cover}
+.m6-network-node-2,.m6-network-node-3,.m6-network-node-4{background-image:linear-gradient(0deg,rgba(5,20,19,.96),rgba(5,20,19,.10)),url('assets/mission6-story-evidence.svg?v=6.3.0');background-position:center 42%;background-size:cover}
+.m6-network-node-4{grid-column:1/-1}
+.m6-network small{display:block;margin-top:12px;font-size:11px;line-height:1.6;color:#b1cbbf}
+@media(max-width:760px){
+.m6-story-workspace{grid-template-columns:1fr;gap:13px}
+.m6-story-figure{width:100%;max-width:400px;margin:0 auto}
+.m6-story-actions{width:100%}
+.m6-story-actions #m6CaptureStory{width:100%;align-self:stretch}
+.m6-network-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:480px){.m6-network-grid{grid-template-columns:1fr}.m6-network-node-4{grid-column:auto}}
+
+/* Mission AY-006 SOCMINT: evidence cards grow with their text; no clipped rows. */
+#boardScreen .board-content:has(.m6-network){
+  box-sizing:border-box;
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  grid-auto-rows:max-content;
+  align-content:start;
+  align-items:stretch;
+  gap:16px;
+  min-height:0;
+  overflow-x:hidden;
+  overflow-y:auto;
+  padding:clamp(16px,3vw,30px);
+}
+#boardScreen .board-content:has(.m6-network) > .board-card{
+  box-sizing:border-box;
+  min-width:0;
+  min-height:0;
+  height:auto!important;
+  max-height:none!important;
+  overflow:visible!important;
+  padding:18px 20px 20px;
+  display:flex;
+  flex-direction:column;
+  align-items:stretch;
+  justify-content:flex-start;
+}
+#boardScreen .board-content:has(.m6-network) > .board-card h3{
+  margin:10px 0 11px;
+  overflow-wrap:anywhere;
+}
+#boardScreen .board-content:has(.m6-network) > .board-card p{
+  display:block;
+  height:auto!important;
+  max-height:none!important;
+  min-height:0;
+  overflow:visible!important;
+  line-height:1.65;
+  white-space:normal;
+  overflow-wrap:anywhere;
+  word-break:normal;
+}
+#boardScreen .board-content:has(.m6-network) > .m6-network{
+  grid-column:1/-1;
+  width:100%;
+  max-width:none;
+  min-width:0;
+  height:auto;
+  margin:0;
+}
+#boardScreen .board-content:has(.m6-network) .m6-network-grid{
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  grid-auto-rows:minmax(95px,auto);
+}
+#boardScreen .board-content:has(.m6-network) .m6-network-node{
+  box-sizing:border-box;
+  min-height:95px;
+  height:auto;
+  overflow:hidden;
+  overflow-wrap:anywhere;
+}
+@media(max-width:650px){
+  #boardScreen .board-content:has(.m6-network){
+    grid-template-columns:minmax(0,1fr);
+    padding:15px;
+    gap:12px;
+  }
+  #boardScreen .board-content:has(.m6-network) > .m6-network{
+    grid-column:1;
+  }
+  #boardScreen .board-content:has(.m6-network) .m6-network-grid{
+    grid-template-columns:minmax(0,1fr);
+  }
+  #boardScreen .board-content:has(.m6-network) .m6-network-node-4{
+    grid-column:1;
+  }
+}

@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#07100f">
+  <meta name="description" content="AYLA 3D — um jogo de investigação de crimes contra a vida silvestre e análise OSINT.">
+  <title>AYLA — Wildlife Crime Investigation</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="ui-v2.css">
+  <link rel="stylesheet" href="characters-v3.css">
+  <link rel="stylesheet" href="visual-v4.css">
+  <link rel="stylesheet" href="visual-v5.css">
+  <link rel="stylesheet" href="cinematics-v6.css?v=0.6.1">
+  <link rel="stylesheet" href="cinematics-fix.css?v=0.7.0">
+  <link rel="stylesheet" href="visual-v7.css?v=0.7.1">
+  <link rel="stylesheet" href="vintage-v9.css?v=2.2.0">
+  <link rel="stylesheet" href="restricted-terminal.css?v=1.2.3">
+  <link rel="stylesheet" href="observatory-wall.css?v=1.3.0">
+  <link rel="stylesheet" href="intro-story.css?v=1.5.0">
+  <link rel="stylesheet" href="missions-v2.css?v=6.4.0">
+  <link rel="stylesheet" href="pec-man.css?v=1.0.1">
+  <link rel="stylesheet" href="mission6.css?v=6.4.0">
+  <link rel="stylesheet" href="winston-office-v1.css?v=1.0.0">
+</head>
+<body>
+  <div id="app">
+    <canvas id="renderCanvas" aria-label="Ambiente tridimensional explorável da central de inteligência"></canvas>
+    <!-- The original Observatory runs in an isolated, same-origin wall surface.
+         Only approved Firebase sessions can mount it. -->
+    <div id="aylaWallScreen" class="ayla-wall-screen" role="region" aria-label="Observatório Global de Tráfico de Animais — telão" style="display:none">
+      <iframe id="aylaWallGlobe" title="GLOBE DARK — Observatório Global de Tráfico de Animais" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="fullscreen"></iframe>
+    </div>
+    <button type="button" id="aylaWallButton" class="hidden ayla-wall-launch">Explorar telão</button>
+    <button type="button" id="aylaWallExit" class="hidden ayla-wall-exit">Voltar à central</button>
+    <div id="surubimSubtitle" class="surubim-subtitle" role="status" aria-live="polite" aria-atomic="true"></div>
+    <div class="scanlines" aria-hidden="true"></div>
+    <div id="loading" class="screen loading-screen"><div class="loader-orbit">A<span>·</span></div><div class="eyebrow" id="loadingLabel">INICIANDO CENTRAL DE INTELIGÊNCIA</div><div class="loader-track"><i></i></div></div>
+
+    <header id="topbar" class="hidden">
+      <div class="brand"><span class="brand-symbol">◈</span><span>AYL<span class="acid">A</span></span><small>3D // INTELLIGENCE EXPERIENCE</small></div>
+      <div class="header-status"><i class="live-dot"></i><span data-t="hudLocation">CENTRAL DE INTELIGÊNCIA</span><span class="sep">/</span><span id="missionCode">AY-001</span><span class="sep">/</span><span id="aylaAccountMode" role="status" aria-live="polite">Visitante</span></div>
+      <div class="header-actions"><button class="icon-button" id="homeFromCentral" type="button">← Início</button><button class="icon-button hidden" id="missionMenuButton" type="button">MISSÕES</button><button class="icon-button hidden" id="aylaGuestMode" type="button" aria-label="Sair da sessão e voltar às missões">Sair / Missões</button><span id="aylaRank" class="ayla-rank hidden"></span><button class="icon-button" id="langButton" aria-label="Change language">PT <span>⌄</span></button><div id="langDrop" class="lang-drop hidden"><button data-lang="pt">Português</button><button data-lang="en">English</button><button data-lang="es">Español</button></div><button class="icon-button active" id="cameraButton" title="Afastar câmera / C" aria-label="Alternar câmera de inspeção" aria-pressed="true">◎</button><button class="icon-button" id="helpButton" title="Controles">?</button></div>
+    </header>
+
+    <aside id="missionHud" class="hud-panel hidden"><div class="eyebrow" data-t="hudMission">CENTRAL DE INTELIGÊNCIA</div><div class="hud-title" data-t="missionTitle">O Manifesto Inconsistente</div><div class="hud-caption" data-t="missionSubtitle">Identifique o que as evidências realmente demonstram.</div><div class="progress-bar"><div id="progressFill"></div></div><div id="progressText">0 / 4</div><div class="hud-objective" id="objectiveText">Converse com Winston.</div></aside>
+    <aside id="hintBox" class="hint-box hidden"><div class="key">E</div><div><span id="hintTitle">INTERAGIR</span><small id="hintSub">Pressione E ou clique</small></div></aside>
+    <div id="compass" class="compass hidden"><span>W</span><i>◉</i><span>T</span></div>
+    <div id="toast" class="toast hidden" role="status"></div>
+    <div id="cinematicCue" class="cinematic-cue hidden" aria-live="polite"></div>
+    <div id="mobileControls" class="mobile-controls hidden"><div class="dpad"><button data-key="w">▲</button><div><button data-key="a">◀</button><button data-key="s">▼</button><button data-key="d">▶</button></div></div><button id="mobileInteract">E</button></div>
+
+    <section id="missionSelectScreen" class="screen overlay mission-select-screen hidden" aria-labelledby="missionSelectTitle">
+      <header class="mission-select-top"><div class="brand"><span class="brand-symbol">◈</span><span>AYL<span class="acid">A</span></span></div><span id="missionSelectBadge">INVESTIGATION ARCHIVE / 06 MISSIONS</span><div class="mission-navigation-actions"><button id="missionSelectClose" class="ghost-button" type="button">← Início</button><button id="resetFromArchive" class="ghost-button reset-progress" type="button">Resetar progresso</button></div></header>
+      <div class="mission-select-main"><div class="eyebrow">AYLA / MISSION ARCHIVE</div><h1 id="missionSelectTitle">MISSÕES DE INVESTIGAÇÃO</h1><p id="missionSelectIntro">Selecione uma missão. Seu progresso é salvo.</p>
+      <div class="mission-select-grid">
+        <article class="mission-choice" id="missionCard1"><div class="mission-choice-number">01 / AY-001</div><div class="mission-choice-art mission-choice-art-one" aria-hidden="true"></div><div class="mission-choice-content"><span class="mission-choice-state" id="missionStatus1">DISPONÍVEL</span><h2 id="missionTitle1">O Manifesto Inconsistente</h2><p id="missionDescription1"></p><div class="mission-choice-buttons"><button class="primary-button" type="button" id="missionPlay1">INICIAR</button><button class="ghost-button hidden" type="button" id="missionReplay1">REJOGAR</button></div></div></article>
+        <article class="mission-choice" id="missionCard2"><div class="mission-choice-number">02 / AY-002</div><div class="mission-choice-art mission-choice-art-two" aria-hidden="true"></div><div class="mission-choice-content"><span class="mission-choice-state" id="missionStatus2">BLOQUEADA</span><h2 id="missionTitle2">O Código Duplicado</h2><p id="missionDescription2"></p><div class="mission-choice-buttons"><button class="primary-button" type="button" id="missionPlay2" disabled>DESBLOQUEAR</button><button class="ghost-button hidden" type="button" id="missionReplay2">REJOGAR</button></div></div></article>
+        <article class="mission-choice" id="missionCard3"><div class="mission-choice-number">03 / AY-003</div><div class="mission-choice-art mission-choice-art-three" aria-hidden="true"></div><div class="mission-choice-content"><span class="mission-choice-state" id="missionStatus3">BLOQUEADA</span><h2 id="missionTitle3">A Oferta Internacional</h2><p id="missionDescription3"></p><div class="mission-choice-buttons"><button class="primary-button" type="button" id="missionPlay3" disabled>DESBLOQUEAR</button><button class="ghost-button hidden" type="button" id="missionReplay3">REJOGAR</button></div></div></article>
+        <article class="mission-choice" id="missionCard4"><div class="mission-choice-number">04 / AY-004</div><div class="mission-choice-art mission-choice-art-four" aria-hidden="true"></div><div class="mission-choice-content"><span class="mission-choice-state" id="missionStatus4">BLOQUEADA</span><h2 id="missionTitle4">As Seis Travessias</h2><p id="missionDescription4"></p><div class="mission-choice-buttons"><button class="primary-button" type="button" id="missionPlay4" disabled>DESBLOQUEAR</button><button class="ghost-button hidden" type="button" id="missionReplay4">REJOGAR</button></div></div></article><section id="aftermathArchive" class="aftermath-archive level-up-card" aria-labelledby="aftermathArchiveTitle">
+        <div class="level-up-seal level-up-ayla-portrait" aria-hidden="true"><img src="assets/ayla-level-two-portrait.svg?v=1" alt="" loading="lazy"></div>
+        <div class="level-up-main">
+          <div class="level-up-heading"><span class="aftermath-archive-code">AYLA / PROGRESSÃO</span><span id="aylaMissionLevel">NÍVEL 1 · INVESTIGADORA</span></div>
+          <h2 id="aftermathArchiveTitle">SUBIR DE NÍVEL</h2>
+          <p id="aftermathArchiveDescription">Complete as quatro missões e converse com Winston para alcançar o Nível 2.</p>
+          <div class="level-up-meter" role="progressbar" aria-label="Missões concluídas" aria-valuemin="0" aria-valuemax="4" aria-valuenow="0"><span id="aylaLevelProgressFill"></span></div>
+          <div class="level-up-bottom"><span id="aylaLevelProgressText">0 / 4 MISSÕES</span><span id="aftermathArchiveStatus">EM PROGRESSO</span></div>
+        </div>
+        <button id="aftermathArchiveButton" class="primary-button" type="button" disabled>CONCLUA A MISSÃO 4</button>
+      </section>
+        <article class="mission-choice" id="missionCard5"><div class="mission-choice-number">05 / AY-005 · LEVEL 2</div><div class="mission-choice-art mission-choice-art-five" aria-hidden="true"></div><div class="mission-choice-content"><span class="mission-choice-state" id="missionStatus5">BLOQUEADA</span><h2 id="missionTitle5">A Fazenda Oculta</h2><p id="missionDescription5"></p><div class="mission-choice-buttons"><button class="primary-button" type="button" id="missionPlay5" disabled>DESBLOQUEAR</button><button class="ghost-button hidden" type="button" id="missionReplay5">REJOGAR</button></div></div></article>
+        <article class="mission-choice" id="missionCard6"><div class="mission-choice-number">06 / AY-006 · LEVEL 2</div><div class="mission-choice-art mission-choice-art-six" aria-hidden="true"></div><div class="mission-choice-content"><span class="mission-choice-state" id="missionStatus6">BLOQUEADA</span><h2 id="missionTitle6">As Ampolas de Madrid</h2><p id="missionDescription6"></p><div class="mission-choice-buttons"><button class="primary-button" type="button" id="missionPlay6" disabled>DESBLOQUEAR</button><button class="ghost-button hidden" type="button" id="missionReplay6">REJOGAR</button></div></div></article>
+      </div><div class="mission-progress-tools"><span id="missionProgressNotice">Progresso salvo neste dispositivo</span><button id="missionExport" type="button" class="ghost-button">COPIAR CÓDIGO DE PROGRESSO</button><button id="missionImport" type="button" class="ghost-button">IMPORTAR PROGRESSO</button></div></div>
+    </section>
+
+    <section id="startScreen" class="screen overlay start-screen hidden">
+      <div class="start-backdrop"><div class="start-orb"></div><div class="grid-horizon"></div></div>
+      <div class="character-keyart" aria-hidden="true"></div>
+      <img class="observatory-corner-mark" src="assets/observatory-mark-transparent.svg?v=5.1.0" alt="" aria-hidden="true">
+      <img class="title-visual" alt="" aria-hidden="true" src="assets/title-visual.svg">
+      <aside class="case-preview" aria-hidden="true"><div class="cv-code">AYLA / MISSION CONTROL</div><div class="cv-title">CASE FILE AY-001</div><div class="cv-row"><span>OSINT INTELLIGENCE</span><strong>ACTIVE</strong></div><div class="cv-row"><span>WORKSPACE</span><strong>OPERATIONS CENTER</strong></div><div class="cv-row"><span>ACCESS</span><strong>PUBLIC + RESTRICTED</strong></div><div class="cv-footer"><b></b> INVESTIGATION IN PROGRESS</div></aside>
+      <div class="start-content"><div class="overline">AN INTERACTIVE INVESTIGATION EXPERIENCE <span class="dot">●</span> PROTOTYPE 01</div><div class="hero-line">AYL<span>A</span><sup>3D</sup></div><div class="hero-sub" data-t="heroSub">Uma central de inteligência conectada.</div><p data-t="heroDescription">Explore a central e acesse a comunicação reservada a usuários autorizados.</p><div class="start-actions"><button class="primary-button" id="startButton"><span data-t="begin">ENTRAR NA CENTRAL</span><b>→</b></button><button class="ghost-button hidden" id="resumeButton" data-t="resume">CONTINUAR MISSÃO</button><button class="ghost-button" id="replayIntroduction" type="button">Rever introdução</button><button class="ghost-button reset-progress" id="resetFromStart" type="button">Resetar progresso</button></div><div class="start-foot"><span>01 / MISSÃO DEMONSTRATIVA</span><span>PT • EN • ES</span><span>AYLA — ALPHA 1.3.9 / DOSSIER GALLERY</span></div></div>
+      <div class="start-language"><span data-t="language">IDIOMA</span><button data-language="pt">PT</button><button data-language="en">EN</button><button data-language="es">ES</button></div>
+    </section>
+
+    <section id="introScreen" class="screen overlay intro-screen hidden" aria-labelledby="introTitle">
+      <header class="intro-top">
+        <div class="intro-brand"><span class="intro-brand-icon" aria-hidden="true">◈</span><span class="intro-brand-name">AYL<span>A</span></span><span class="intro-brand-divider">/</span><strong id="introTitle" data-t="story">A HISTÓRIA DE AYLA</strong><span class="intro-heading-line" aria-hidden="true"></span></div>
+        <button type="button" id="skipIntro" data-t="skip">PULAR INTRODUÇÃO ↗</button>
+      </header>
+      <div class="intro-storyboard" id="introStoryboard">
+        <div class="intro-story-row intro-story-row--first">
+          <article class="intro-panel intro-panel--forest"><img class="intro-frame-photo" src="assets/ayla-introduction.webp?v=1.5.0" alt="" aria-hidden="true" loading="eager" decoding="async">
+            <p class="intro-caption" data-intro-caption="0">Desde criança, Ayla se sentia parte da natureza. Os rios, as florestas e os animais eram seu lugar no mundo.</p>
+          </article>
+          <article class="intro-panel intro-panel--rescue"><img class="intro-frame-photo" src="assets/ayla-introduction.webp?v=1.5.0" alt="" aria-hidden="true" loading="eager" decoding="async">
+            <p class="intro-caption" data-intro-caption="1">Aos 17 anos, Ayla presenciou o resgate de aves retiradas de uma rota de tráfico. Algumas estavam feridas. Muitas perguntas ficaram sem resposta.</p>
+          </article>
+          <article class="intro-panel intro-panel--study"><img class="intro-frame-photo" src="assets/ayla-introduction.webp?v=1.5.0" alt="" aria-hidden="true" loading="eager" decoding="async">
+            <p class="intro-caption" data-intro-caption="2">A experiência mudou seu caminho. Ela estudou conservação, legislação ambiental, análise de dados e investigação com fontes abertas.</p>
+          </article>
+        </div>
+        <div class="intro-story-row intro-story-row--second">
+          <article class="intro-panel intro-panel--winston"><img class="intro-frame-photo" src="assets/ayla-introduction.webp?v=1.5.0" alt="" aria-hidden="true" loading="eager" decoding="async">
+            <p class="intro-caption" data-intro-caption="3">Anos depois, Winston, um investigador experiente, convidou Ayla a integrar uma unidade de inteligência contra crimes ambientais.</p>
+          </article>
+          <article class="intro-panel intro-panel--insignia"><img class="intro-frame-photo" src="assets/ayla-introduction.webp?v=1.5.0" alt="" aria-hidden="true" loading="eager" decoding="async">
+            <p class="intro-caption" data-intro-caption="4">Hoje, Ayla investiga o tráfico de animais silvestres, cruzando registros, fontes públicas e evidências documentais.</p>
+          </article>
+          <article class="intro-panel intro-panel--amazon"><img class="intro-frame-photo" src="assets/ayla-introduction.webp?v=1.5.0" alt="" aria-hidden="true" loading="eager" decoding="async">
+            <p class="intro-caption" data-intro-caption="5">Cada investigação pode proteger animais e revelar conexões. Mas suspeitas não são provas: conclusões exigem verificação.</p>
+          </article>
+        </div>
+        <div class="intro-story-row intro-story-row--last">
+          <article class="intro-panel intro-panel--operations"><img class="intro-frame-photo" src="assets/ayla-introduction.webp?v=1.5.0" alt="" aria-hidden="true" loading="eager" decoding="async">
+            <div class="intro-identity"><span class="intro-identity-symbol" aria-hidden="true">▣</span><div><strong>AYLA</strong><span data-intro-role>INVESTIGADORA DE CRIMES CONTRA A VIDA SILVESTRE</span></div></div>
+          </article>
+          <aside class="intro-mission">
+            <div><div class="intro-mission-kicker">AY-001 / <span data-intro-kicker>NOVA MISSÃO</span></div><h2 id="introMissionTitle">AGORA, UMA NOVA MISSÃO COMEÇA.</h2><p id="introMissionBody">Uma possível rede de tráfico está em atividade. Novas evidências acabam de surgir. Winston espera por Ayla na central. É hora de analisar as fontes e verificar as evidências.</p></div>
+            <button type="button" class="primary-button intro-next" id="nextIntro"><span id="nextIntroLabel" data-t="enter">ENTRAR NA CENTRAL</span><b aria-hidden="true">❯</b></button>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section id="dialogScreen" class="modal-backdrop hidden" aria-labelledby="dialogName"><div class="dialog-card"><div class="dialog-portrait"><div class="portrait-shape"><div class="portrait-head"></div><div class="portrait-jacket"></div></div><span>W / 01</span></div><div class="dialog-message"><div class="eyebrow" data-t="mentor">SEU MENTOR</div><h2 id="dialogName">WINSTON</h2><p id="dialogBody"></p><div class="dialog-actions"><button class="primary-button" id="dialogNext"><span data-t="continue">CONTINUAR</span> →</button></div></div></div></section>
+
+    <section id="terminalScreen" class="modal-backdrop panel-backdrop hidden" aria-labelledby="terminalTitle"><div class="workstation panel"><div class="panel-top"><div><div class="eyebrow">AYLA / OSINT DESK</div><h2 id="terminalTitle" data-t="terminal">TERMINAL DE FONTES ABERTAS</h2></div><button class="close-panel" data-close aria-label="Close">✕</button></div><div class="terminal-layout"><nav class="terminal-list" id="sourceList"></nav><article class="terminal-document" id="sourceDetail"><div class="empty-state" data-t="selectSource">SELECIONE UMA FONTE PARA ANALISAR</div></article></div><div class="panel-footer"><span data-t="terminalFoot">Análise de fontes · verifique a origem e a confiabilidade de cada registro.</span><span id="sourceCount">0/4</span></div></div></section>
+
+    <section id="restrictedScreen" class="modal-backdrop panel-backdrop hidden" aria-labelledby="restrictedHeading">
+      <div class="restricted-map-caption" aria-hidden="true"><span id="restrictedMapTitle">Mapa da central</span><small id="restrictedMapSubtitle">Globo geográfico em tempo real</small></div>
+      <div class="panel restricted-panel">
+        <div class="panel-top">
+          <div><div class="eyebrow">AYLA / PRIVATE COMMUNICATIONS</div><h2 id="restrictedHeading">Área restrita</h2></div>
+          <button class="close-panel" data-close aria-label="Fechar">✕</button>
+        </div>
+        <div class="restricted-content">
+          <p id="restrictedIntro">Comunicação exclusiva entre usuários autorizados do Observatório.</p>
+          <p id="restrictedStatus" class="restricted-status" role="status" aria-live="polite"></p>
+          <section id="restrictedLogin" class="restricted-auth-area">
+            <form id="restrictedAuthForm" autocomplete="on">
+              <label id="restrictedEmailLabel" for="restrictedEmail">E-mail</label>
+              <input id="restrictedEmail" type="email" autocomplete="email" required>
+              <label id="restrictedPasswordLabel" for="restrictedPassword">Senha</label>
+              <input id="restrictedPassword" type="password" autocomplete="current-password" required>
+              <button class="primary-button" id="restrictedLoginButton" type="submit">Entrar</button>
+            </form>
+            <button class="restricted-link" id="restrictedResetButton" type="button">Esqueceu sua senha?</button>
+          </section>
+          <section id="restrictedWaiting" class="restricted-auth-area hidden">
+            <h3 id="restrictedWaitingTitle">Verificando acesso</h3>
+            <div class="restricted-actions">
+              <button type="button" id="restrictedRefresh" class="primary-button">Verificar novamente</button>
+              <button id="restrictedResend" type="button" class="restricted-link">Reenviar verificação</button>
+            </div>
+            <button id="restrictedWaitingLogout" class="restricted-link" type="button">Sair da conta</button>
+          </section>
+          <section id="restrictedApproved" class="restricted-auth-area hidden">
+            <h3 id="restrictedApprovedTitle">Conexão autenticada</h3>
+            <span id="restrictedAccount" class="restricted-account"></span>
+            <a id="restrictedObservatoryLink" class="restricted-observatory-link hidden" href="https://wcsbrintel.github.io/iwt_globalobservatory/restricted/secure.html" target="_blank" rel="noopener noreferrer">Abrir Área restrita do Observatório</a>
+          </section>
+          <section id="restrictedChat" class="restricted-chat hidden" aria-label="Mensagens privadas">
+            <div class="restricted-channel-bar"><div><span class="restricted-success">● SECURE CHANNEL / FIRESTORE</span><h3 id="restrictedChannelHeading">Mensagens da central</h3><p id="restrictedChannelSubtitle">Canal de usuários autorizados</p></div><span class="restricted-count">05</span></div>
+            <div id="restrictedMessages" class="restricted-messages" role="log" aria-live="polite" aria-relevant="additions text"></div>
+            <div class="restricted-pager">
+              <button id="restrictedOlder" type="button" class="restricted-link">Mensagens anteriores</button>
+              <span class="restricted-page"><span id="restrictedPage">1</span></span>
+              <button id="restrictedNewer" type="button" class="restricted-link hidden">Voltar às recentes</button>
+            </div>
+            <div id="restrictedChatError" class="restricted-status hidden" role="alert"></div>
+            <form id="restrictedChatForm" class="restricted-chat-form">
+              <label for="restrictedMessageInput" class="sr-only">Mensagem</label>
+              <textarea id="restrictedMessageInput" rows="2" maxlength="700" required placeholder="Escreva uma mensagem para o grupo..."></textarea>
+              <button type="submit" class="primary-button" id="restrictedSend">Enviar</button>
+            </form>
+            <p class="restricted-fine-print" id="restrictedHistoryNote">Cinco mensagens por vez. As anteriores ficam no histórico.</p>
+          </section>
+          <div class="restricted-bottom"><button class="restricted-link" id="restrictedLogout" type="button">Sair</button></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="mapScreen" class="modal-backdrop panel-backdrop hidden"><div class="panel map-panel"><div class="panel-top"><div><div class="eyebrow">AYLA / GEOINT</div><h2 data-t="mapTitle">HIPÓTESES DE ROTA</h2></div><button class="close-panel" data-close aria-label="Close">✕</button></div><div class="map-space"><div class="map-svg-wrap"><svg viewBox="0 0 840 400" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Painel de rotas e hipóteses para análise"><defs><pattern id="mesh" patternUnits="userSpaceOnUse" width="38" height="38"><path d="M38 0H0V38" fill="none" stroke="#28534b" stroke-width=".7"/></pattern><linearGradient id="land" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#17392c"/><stop offset="1" stop-color="#112e33"/></linearGradient></defs><rect width="840" height="400" fill="#0b1d1d"/><rect width="840" height="400" fill="url(#mesh)"/><path d="M80 70 Q240 30 320 90 T600 70L760 130 690 280 460 360 225 310 75 230Z" fill="url(#land)" stroke="#386556" stroke-width="2"/><path d="M0 200Q200 115 310 190T620 180 840 250" stroke="#296f7e" stroke-width="16" fill="none" opacity=".32"/><path d="M195 265L458 173" stroke="#a7f761" stroke-width="3" stroke-dasharray="8 9" opacity=".7"/><path d="M458 173L655 121" stroke="#d7ae70" stroke-width="3" stroke-dasharray="4 9" opacity=".75"/><circle cx="195" cy="265" r="8" fill="#b6eb7c"/><circle cx="458" cy="173" r="11" fill="#a7f761"/><circle cx="655" cy="121" r="9" fill="#d7ae70"/><g font-family="Inter,Arial" font-weight="600" font-size="15" fill="#f0f9ee"><text x="125" y="296">VILA VERDE</text><text x="475" y="154">RIO CLARO</text><text x="672" y="110">PORTO AZUL</text></g><g font-family="monospace" font-size="10" fill="#8baba0"><text x="24" y="29">GEOGRAPHIC WORKSPACE / ROUTE ASSESSMENT</text><text x="24" y="382">AY-001 / ROUTE HYPOTHESIS</text></g></svg></div><div class="map-legend" id="mapLegend"></div></div><div class="panel-footer" data-t="routeWarning">Traços ilustram versões conflitantes. Não representam rotas criminosas comprovadas.</div></div></section>
+
+    <section id="boardScreen" class="modal-backdrop panel-backdrop hidden"><div class="panel board-panel"><div class="panel-top"><div><div class="eyebrow">AYLA / EVIDENCE REVIEW</div><h2 data-t="boardTitle">QUADRO DE EVIDÊNCIAS</h2></div><button class="close-panel" data-close aria-label="Close">✕</button></div><div id="boardContent" class="board-content"></div><div class="panel-footer" data-t="boardFoot">A semelhança entre eventos não demonstra, por si só, uma rede comum.</div></div></section>
+
+    <section id="reportScreen" class="modal-backdrop panel-backdrop hidden"><div class="panel report-panel"><div class="panel-top"><div><div class="eyebrow">AYLA / CASE ASSESSMENT</div><h2 data-t="reportTitle">RELATÓRIO DE INTELIGÊNCIA</h2></div><button class="close-panel" data-close aria-label="Close">✕</button></div><div class="report-intro" data-t="reportIntro">Revise as evidências e selecione a conclusão mais defensável em cada tópico.</div><form id="reportForm"><div id="reportQuestions"></div><div class="report-actions"><button type="button" class="ghost-button" id="closeReport" data-t="backToScene">VOLTAR À CENTRAL</button><button type="submit" class="primary-button"><span data-t="submitReport">ENTREGAR DOSSIÊ</span><b>↗</b></button></div></form><div id="reportFeedback" class="report-feedback hidden" role="status"></div></div></section>
+
+    <section id="finalScreen" class="screen overlay final-screen hidden"><div class="final-card"><div class="final-icon">✓</div><div class="eyebrow"><span id="finalMissionCode">AY-001</span> / <span data-t="caseComplete">DOSSIÊ CONCLUÍDO</span></div><h1 data-t="finalHeading">A verdade exige evidências.</h1><p data-t="finalBody">Você identificou uma inconsistência documental, separou rotas observadas de destinos não confirmados e encaminhou os elementos para verificação pelas autoridades. Nenhuma prisão foi realizada sem investigação formal.</p><div class="final-metrics"><div><strong>04</strong><span data-t="sourcesReviewed">FONTES REVISADAS</span></div><div><strong>03</strong><span data-t="findings">CONCLUSÕES SUSTENTADAS</span></div><div><strong>01</strong><span data-t="case">DOSSIÊ</span></div></div><div class="mission-final-buttons"><button id="aftermathFinalButton" class="primary-button hidden" type="button">NOVA INFORMAÇÃO · AY-003</button><button id="missionNextButton" class="primary-button" type="button">PRÓXIMA MISSÃO →</button><button id="missionReturnButton" class="ghost-button" type="button">ESCOLHER MISSÃO</button><button id="restartButton" class="ghost-button" type="button"><span data-t="playAgain">REINICIAR MISSÃO</span> ↻</button></div></div></section>
+
+    <section id="aftermathScreen" class="screen overlay aftermath-screen hidden" aria-labelledby="aftermathTitle">
+      <header class="aftermath-top"><span class="aftermath-identity">AYLA / INTELLIGENCE UPDATE / AY-003</span><button type="button" id="aftermathClose" class="ghost-button">← MISSÕES</button></header>
+      <div class="aftermath-container">
+        <span id="aftermathTag" class="aftermath-kicker">DESDOBRAMENTO · AY-003</span>
+        <h1 id="aftermathTitle">Interceptação em Guarulhos: 38 ovos de psitacídeos</h1>
+        <p id="aftermathLead"></p>
+        <div class="aftermath-route"><div><strong id="aftermathFrom">FOZ DO IGUAÇU · PR</strong><small id="aftermathFromLabel"></small></div><span aria-hidden="true">→</span><div><strong id="aftermathTo">GUARULHOS · SP</strong><small id="aftermathToLabel"></small></div></div>
+        <div class="aftermath-facts"><div><strong id="aftermathCount">38 OVOS</strong><small id="aftermathEggs">PSITACÍDEOS</small></div><div><strong id="aftermathContact">CONTATO ••••6142</strong><small id="aftermathLink">VÍNCULO COM AY-003</small></div></div>
+        <p id="aftermathFollowup"></p>
+        <div class="aftermath-caution"><strong id="aftermathCautionTitle"></strong><p id="aftermathCaution"></p></div>
+        <div class="aftermath-actions"><button class="primary-button" type="button" id="aftermathContinue">FALAR COM WINSTON NA CENTRAL →</button><button class="ghost-button" type="button" id="aftermathBack">VOLTAR ÀS MISSÕES</button></div>
+      </div>
+    </section>
+    <section id="promotionScreen" class="screen overlay promotion-screen hidden" aria-labelledby="promotionTitle">
+      <div class="promotion-card"><div class="promotion-icon">✧</div><div class="eyebrow" id="promotionTag">PROMOÇÃO CONQUISTADA</div>
+      <h1 id="promotionTitle">AYLA · NÍVEL 2</h1><h2 id="promotionRole">ANALISTA DE INTELIGÊNCIA</h2><p id="promotionBody"></p>
+      <div class="promotion-actions"><button id="promotionArchive" class="primary-button" type="button">VOLTAR ÀS MISSÕES</button><button id="promotionRoom" class="ghost-button" type="button">CONTINUAR NA CENTRAL</button></div></div>
+    </section>
+
+    <section id="winstonOfficeScreen" class="winston-office-screen hidden" role="region" aria-label="Escritório do diretor C. Winston">
+      <header class="winston-office-bar">
+        <div><span class="winston-office-kicker">AYLA / DIRETORIA</span>
+          <h2 id="winstonOfficeTitle">ESCRITÓRIO DE C. WINSTON</h2>
+          <p id="winstonOfficeSubtitle">Diretoria · Investigação e Inteligência</p></div>
+        <button id="winstonOfficeBack" type="button" class="winston-office-back">← VOLTAR À CENTRAL</button>
+      </header>
+      <div class="winston-office-stage">
+        <iframe id="winstonOfficeViewer" title="Ambiente tridimensional do escritório de C. Winston"
+          allow="autoplay; fullscreen; xr-spatial-tracking" allowfullscreen
+          loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+        <span id="winstonOfficeLoading" class="winston-office-loading" role="status">Carregando o escritório tridimensional…</span>
+      </div>
+      <footer class="winston-office-footer"><span id="winstonOfficeFallback">Se a visualização não abrir, acesse o modelo original.</span>
+        <a id="winstonOfficeOriginal" target="_blank" rel="noopener noreferrer" href="https://sketchfab.com/3d-models/boss-office-60s-d38398aa39cd44d9b8a36893dad8b928">VER NO SKETCHFAB</a>
+      </footer>
+    </section>
+    <section id="helpScreen" class="modal-backdrop hidden"><div class="help-card"><button class="close-panel" data-close>✕</button><div class="eyebrow">AYLA / HELP</div><h2 data-t="controls">CONTROLES</h2><div class="help-row"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><span data-t="move">Mover Ayla</span></div><div class="help-row"><kbd>↔</kbd><span data-t="camera">Arraste para girar a câmera</span></div><div class="help-row"><kbd>E</kbd><span data-t="interact">Interagir com objetos e personagens</span></div><div class="help-row"><kbd>C</kbd><span>Camera / close inspection</span></div><div class="help-row"><kbd>ESC</kbd><span data-t="close">Fechar painéis</span></div><button class="primary-button" data-close><span data-t="understood">ENTENDI</span> →</button></div></section>
+
+    <div id="engineError" class="engine-error hidden">3D engine unavailable. Check your connection and reload.</div>
+  </div>
+  <script src="https://cdn.babylonjs.com/babylon.js"></script>
+  <script src="https://cdn.babylonjs.com/loaders/babylonjs.loaders.min.js"></script>
+  <script src="characters-v4.js?v=0.6.1"></script>
+  <script src="character-fidelity-v5.js?v=0.6.1"></script>
+  <script src="character-cinematics-v6.js?v=0.6.1"></script>
+  <script src="realistic-actors-v7.js?v=1.0.9"></script>
+  <script src="actors-v8.js?v=1.0.2"></script>
+  <script src="navigation-v8.js?v=1.3.9"></script>
+  <script src="globe-coast-v8.js?v=0.8.0"></script>
+  <script src="room-v8.js?v=1.0.2"></script>
+  <script src="vintage-v9.js?v=1.6.1"></script>
+  <script src="furniture-v10.js?v=1.4.0"></script>
+  <script src="clara-theo-dialogues.js?v=2.1.0"></script>
+  <script src="crowd-v9.js?v=2.2.2"></script>
+  <script src="audio-v9.js?v=6.4.1"></script>
+  <script src="observatory-wall.js?v=1.3.5"></script>
+  <script src="mission3.js?v=3.0.0"></script>
+  <script src="mission4.js?v=4.1.0"></script>
+  <script src="postmission.js?v=4.3.0"></script>
+  <script src="mission5.js?v=5.0.0"></script>
+  <script src="mission6.js?v=6.3.1"></script>
+  <script src="missions-v2.js?v=6.0.1"></script>
+  <script src="pec-man.js?v=1.1.1"></script>
+  <script src="surubim.js?v=2.0.0"></script>
+  <script src="winston-office-v1.js?v=1.0.1"></script>
+  <script src="ops/police-station-ops.js?v=0.1.0"></script>
+  <script src="game.js?v=6.4.4"></script>
+  <script type="module" src="restricted-terminal.js?v=1.3.1"></script>
+
+</body>
+</html>
