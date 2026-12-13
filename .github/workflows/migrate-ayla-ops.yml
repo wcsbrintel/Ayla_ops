@@ -4,6 +4,7 @@ on:
   push:
     paths:
       - ".github/workflows/migrate-ayla-ops.yml"
+      - "ops/**"
 permissions:
   contents: write
 jobs:
