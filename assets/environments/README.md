@@ -1,0 +1,1 @@
+Coloque aqui o GLB licenciado da delegacia: police-station-headquarters.glb. Fonte Zeps3D / Sketchfab, CC BY. O repositório não inclui o modelo até que o download oficial seja disponibilizado.\n
