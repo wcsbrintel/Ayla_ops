@@ -19,7 +19,7 @@ jobs:
         run: |
           set -euo pipefail
           git clone --depth=1 https://github.com/wcsbrintel/Ayla.git /tmp/ayla-origin
-          rsync -a --exclude='.git/' --exclude='.github/workflows/migrate-ayla-ops.yml' --exclude='ops/' /tmp/ayla-origin/ ./
+          rsync -a --exclude='.git/' --exclude='.github/workflows/' --exclude='ops/' /tmp/ayla-origin/ ./
       - name: Conferir scripts e recursos do projeto destino
         run: |
           test -f ops/migrate_ops.py
